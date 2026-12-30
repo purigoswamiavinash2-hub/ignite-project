@@ -1,27 +1,41 @@
-# SKIT025 — ThreatGuard AI: AI-Based Phishing, Scam Message and Malicious URL Detection
+# SKIT025 — ThreatGuard AI: AI-Based Phishing, Scam Message, Telegram Bot & Quishing Defense
 
-![ThreatGuard AI Shield](https://img.shields.io/badge/Security-AI%20Phishing%20Protection-cyan)
+![ThreatGuard AI Cover](./ThreatGuard_AI_Cover.png)
+
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Render%20Cloud-be185d?style=for-the-badge)](https://threatguard-ai-rm2q.onrender.com)
+[![API Docs](https://img.shields.io/badge/Swagger%20Docs-FastAPI-059669?style=for-the-badge)](https://threatguard-ai-rm2q.onrender.com/docs)
+[![GitHub Repo](https://img.shields.io/badge/GitHub-ignite--project-181717?style=for-the-badge&logo=github)](https://github.com/purigoswamiavinash2-hub/ignite-project)
+
+![ThreatGuard AI Shield](https://img.shields.io/badge/Security-AI%20Phishing%20Protection-be185d)
 ![FastAPI](https://img.shields.io/badge/Backend-FastAPI%20%7C%20SQLite-green)
 ![Scikit-Learn](https://img.shields.io/badge/ML%20Engine-TF--IDF%20%2B%20Logistic%20Regression-blue)
 ![Chrome Extension](https://img.shields.io/badge/Extension-Manifest%20V3-orange)
 
-**ThreatGuard AI** is a complete, production-ready cybersecurity solution built for hackathons and real-world threat detection. It analyzes email, SMS, and social media text as well as URLs to detect phishing attempts, financial fraud, OTP/credential harvesting, and typosquatting/lookalike domains.
+## 🌐 Live Deployment Links
+- **Live Web Dashboard:** https://threatguard-ai-rm2q.onrender.com
+- **Interactive API Docs (Swagger):** https://threatguard-ai-rm2q.onrender.com/docs
+- **Health Check:** https://threatguard-ai-rm2q.onrender.com/health
+- **GitHub Repository:** https://github.com/purigoswamiavinash2-hub/ignite-project
+
+> *Note: Hosted on Render's free tier — the first request after 15 minutes of inactivity may take 30–50 seconds to wake up.*
+
+**ThreatGuard AI** is a complete, production-ready cybersecurity solution built for hackathons and real-world threat detection. It analyzes email, SMS, Telegram broadcasts, QR codes (Quishing), and URLs to detect phishing attempts, financial fraud, OTP/credential harvesting, and typosquatting/lookalike domains across **English, Hindi, and Hinglish**.
 
 ---
 
 ## 🚀 Key Features
 
-1. **Multi-Tier Hybrid Detection Engine:**
-   - **Trained Machine Learning Model:** TF-IDF text vectorizer with Logistic Regression classifier for scam language prediction.
-   - **Heuristic Rule Engine:** Detects high urgency, credential/OTP requests, financial/lottery lures, and brand impersonation.
+1. **Zero-Downtime Dual-Engine Detection:**
+   - **FastAPI ML Backend (Online):** TF-IDF text vectorizer + Logistic Regression classifier + heuristic rules + SQLite persistence.
+   - **Edge AI Fail-Safe (Offline):** Seamless in-browser forensic fallback engine so live demos never crash or show an offline error screen.
    - **URL Structural Analyzer:** Detects raw IP hosts, suspicious TLDs (`.xyz`, `.top`), typosquatting/lookalikes, excessive subdomains, and URL shorteners.
-2. **Modern SaaS Web Dashboard:**
-   - Dark navy cybersecurity aesthetic with live statistics cards.
-   - Interactive trend & risk score distribution charts.
-   - Live Message Scanner with automatic URL extraction.
-   - Domain & URL Inspector with evidence vs unknown breakdown.
-   - Searchable, filterable scan history with pagination and case file inspection.
-   - Safety guidance and anti-phishing education center.
+2. **Executive Security Dashboard (Royal White & Velvet Rose SOC Theme):**
+   - **Explainable AI (XAI) Message Scanner:** Token risk heatmap, radial threat gauge, MITRE ATT&CK tags, and live mobile mockup preview.
+   - **Telegram Scam Bot & Broadcast Inspector:** Detects crypto airdrops, part-time task scams, fake giveaways, and generates copy-ready `@ThreatGuardScamBot` warning replies.
+   - **Android SMS Companion & Telephony Shield:** Inbound SIM SMS simulator with TRAI header checks and automatic zero-trust OTP/PIN redaction.
+   - **Quishing (QR Code) Scanner:** Decodes QR payloads locally via `jsQR` without ever opening suspicious URLs.
+   - **1930 / CyberCrime.gov.in Complaint Draft Generator:** One-click formal cyber fraud complaint letter with integrity hash ready for India's National Cyber Crime Reporting Portal.
+   - **Forensic Case History & Analytics:** Searchable/filterable scan history, downloadable reports, printable forensic certificates, and MITRE ATT&CK charts.
 3. **Chrome Manifest V3 Extension:**
    - Monitors link clicks on web pages.
    - Displays real-time warning modals before navigation for HIGH and CRITICAL risk links.
