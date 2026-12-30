@@ -1,5 +1,5 @@
 from typing import List, Optional, Dict, Any
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 class AnalyzeTextRequest(BaseModel):
     text: str = Field(..., min_length=1, max_length=10000, description="The message/email/SMS text to analyze")
@@ -87,10 +87,21 @@ class DeviceStatusResponse(BaseModel):
 
 class SmsScanRequest(BaseModel):
     sender_id: Optional[str] = Field(None, max_length=64, description="SMS sender alphanumeric ID or phone number (e.g., 'VK-SBIBNK')")
-    text: str = Field(..., min_length=1, max_length=5000, description="SMS body text")
+    sender: Optional[str] = None
+    text: Optional[str] = None
+    message: Optional[str] = None
     timestamp: Optional[str] = Field(None, description="ISO timestamp of SMS reception")
     opt_in_store_raw: Optional[bool] = Field(False, description="Explicit opt-in required to store unredacted text")
     device_id: Optional[str] = Field(None, description="Paired Android device ID")
+
+    @model_validator(mode="before")
+    def resolve_sms_fields(cls, values):
+        if isinstance(values, dict):
+            if not values.get("text") and values.get("message"):
+                values["text"] = values["message"]
+            if not values.get("sender_id") and values.get("sender"):
+                values["sender_id"] = values["sender"]
+        return values
 
 class SmsScanResponse(BaseModel):
     scan_id: str
@@ -111,13 +122,27 @@ class SmsScanResponse(BaseModel):
 # --- Telegram Scam Checker & Bot Schemas ---
 
 class TelegramScanRequest(BaseModel):
-    text: str = Field(..., min_length=1, max_length=10000, description="Telegram message or forwarded channel post text")
+    text: Optional[str] = None
+    message: Optional[str] = None
     sender_username: Optional[str] = Field(None, description="Telegram @username of sender or channel")
+    sender: Optional[str] = None
     sender_first_name: Optional[str] = Field(None, description="Sender display name")
     chat_title: Optional[str] = Field(None, description="Telegram group or channel title")
+    channel: Optional[str] = None
     is_forwarded: Optional[bool] = Field(False, description="Flag indicating if message was forwarded")
     forward_from: Optional[str] = Field(None, description="Original channel or sender name forwarded from")
     opt_in_store_raw: Optional[bool] = Field(False, description="Explicit user consent to store raw unredacted text")
+
+    @model_validator(mode="before")
+    def resolve_tg_fields(cls, values):
+        if isinstance(values, dict):
+            if not values.get("text") and values.get("message"):
+                values["text"] = values["message"]
+            if not values.get("sender_username") and values.get("sender"):
+                values["sender_username"] = values["sender"]
+            if not values.get("chat_title") and values.get("channel"):
+                values["chat_title"] = values["channel"]
+        return values
 
 class TelegramBotStatusResponse(BaseModel):
     bot_configured: bool

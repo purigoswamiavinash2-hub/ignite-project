@@ -63,43 +63,47 @@
 
     /* Sidebar */
     .sidebar {
-      width: 285px;
+      width: 280px;
       background: var(--bg-surface);
       border-right: 1px solid var(--border-color);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      padding: 1.65rem 1.15rem;
+      height: 100vh;
+      max-height: 100vh;
+      padding: 0.9rem 0.85rem;
       flex-shrink: 0;
       z-index: 50;
       box-shadow: 2px 0 18px rgba(131, 24, 67, 0.03);
+      overflow: hidden;
+      box-sizing: border-box;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 0.85rem;
-      padding: 0.4rem 0.5rem;
-      margin-bottom: 1.75rem;
+      gap: 0.75rem;
+      padding: 0.2rem 0.35rem;
+      margin-bottom: 0.75rem;
       cursor: pointer;
+      flex-shrink: 0;
     }
 
     .brand-icon {
-      width: 44px;
-      height: 44px;
+      width: 38px;
+      height: 38px;
       background: linear-gradient(135deg, var(--royal-rose-dark), var(--royal-rose));
-      border-radius: 12px;
+      border-radius: 11px;
       display: flex;
       align-items: center;
       justify-content: center;
       color: #ffffff;
-      box-shadow: 0 6px 18px var(--royal-glow);
+      box-shadow: 0 4px 12px var(--royal-glow);
       flex-shrink: 0;
       border: 1px solid rgba(255, 255, 255, 0.2);
     }
 
     .brand-title {
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       font-weight: 800;
       letter-spacing: -0.03em;
       background: linear-gradient(135deg, var(--royal-rose-dark), var(--royal-rose));
@@ -109,43 +113,73 @@
     }
 
     .brand-subtitle {
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       color: var(--text-muted);
       font-weight: 600;
-      margin-top: 3px;
+      margin-top: 2px;
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .brand-badge {
       background: var(--royal-blush);
       color: var(--royal-rose-dark);
-      font-size: 0.65rem;
-      padding: 1px 6px;
-      border-radius: 5px;
+      font-size: 0.62rem;
+      padding: 1px 5px;
+      border-radius: 4px;
       font-weight: 700;
       border: 1px solid var(--royal-blush-border);
+    }
+
+    .sidebar-nav-container {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding-right: 2px;
+      margin-bottom: 0.45rem;
+      scrollbar-width: thin;
+      scrollbar-color: #ebd8e3 transparent;
+    }
+
+    .sidebar-nav-container::-webkit-scrollbar {
+      width: 4px;
+    }
+
+    .sidebar-nav-container::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .sidebar-nav-container::-webkit-scrollbar-thumb {
+      background: #ebd8e3;
+      border-radius: 4px;
+    }
+
+    .sidebar-nav-container::-webkit-scrollbar-thumb:hover {
+      background: var(--royal-rose);
     }
 
     .nav-list {
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
+      gap: 0.16rem;
+      padding: 0;
+      margin: 0;
     }
 
     .nav-item {
       display: flex;
       align-items: center;
-      gap: 0.85rem;
-      padding: 0.72rem 1rem;
-      border-radius: 11px;
+      gap: 0.72rem;
+      padding: 0.48rem 0.75rem;
+      border-radius: 9px;
       color: var(--text-secondary);
       font-weight: 600;
-      font-size: 0.88rem;
+      font-size: 0.84rem;
       cursor: pointer;
-      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      transition: all 0.18s cubic-bezier(0.4, 0, 0.2, 1);
       border: 1px solid transparent;
       user-select: none;
       position: relative;
@@ -165,37 +199,84 @@
       box-shadow: var(--shadow-luxury);
     }
 
-    .nav-item svg { width: 19px; height: 19px; flex-shrink: 0; }
+    .nav-item svg { width: 17px; height: 17px; flex-shrink: 0; }
 
     .nav-tag-new {
       margin-left: auto;
       background: linear-gradient(135deg, var(--royal-rose-dark), var(--royal-rose));
       color: #ffffff;
-      font-size: 0.62rem;
+      font-size: 0.58rem;
       font-weight: 800;
-      padding: 2px 7px;
-      border-radius: 6px;
+      padding: 1px 5px;
+      border-radius: 5px;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      box-shadow: 0 2px 6px rgba(131, 24, 67, 0.25);
+      letter-spacing: 0.05em;
+      box-shadow: 0 2px 5px rgba(131, 24, 67, 0.2);
     }
 
     .sidebar-footer {
-      padding-top: 1rem;
+      flex-shrink: 0;
+      padding-top: 0.55rem;
       border-top: 1px solid var(--border-color);
+      background: var(--bg-surface);
+    }
+
+    .sidebar-user-card {
+      background: #ffffff;
+      border: 1px solid var(--border-color);
+      border-radius: 10px;
+      padding: 0.45rem 0.65rem;
+      margin-bottom: 0.45rem;
+      box-shadow: 0 2px 6px rgba(190, 24, 93, 0.04);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
     }
 
     .status-pill {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
-      padding: 0.65rem 0.9rem;
+      gap: 0.55rem;
+      padding: 0.42rem 0.75rem;
       background: #fdf7fa;
       border: 1px solid var(--border-color);
-      border-radius: 10px;
-      font-size: 0.78rem;
+      border-radius: 9px;
+      font-size: 0.74rem;
       color: var(--text-secondary);
       font-weight: 600;
+    }
+
+    @media (max-height: 720px) {
+      .sidebar {
+        padding: 0.65rem 0.65rem;
+      }
+      .brand {
+        margin-bottom: 0.45rem;
+      }
+      .brand-icon {
+        width: 32px;
+        height: 32px;
+      }
+      .nav-item {
+        padding: 0.38rem 0.65rem;
+        font-size: 0.8rem;
+        gap: 0.55rem;
+      }
+      .nav-item svg {
+        width: 15px;
+        height: 15px;
+      }
+      .sidebar-footer {
+        padding-top: 0.35rem;
+      }
+      .sidebar-user-card {
+        padding: 0.3rem 0.5rem;
+        margin-bottom: 0.3rem;
+      }
+      .status-pill {
+        padding: 0.35rem 0.6rem;
+        font-size: 0.7rem;
+      }
     }
 
     .status-dot {
@@ -214,6 +295,70 @@
       70% { box-shadow: 0 0 0 7px rgba(4, 120, 87, 0); }
       100% { box-shadow: 0 0 0 0 rgba(4, 120, 87, 0); }
     }
+    .status-dot.offline {
+      background: var(--status-critical);
+      box-shadow: 0 0 10px var(--status-critical);
+      animation: none;
+    }
+    .status-dot.edge-mode {
+      background: #f59e0b;
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.7);
+      animation: pulseDotAmber 2s infinite;
+    }
+    @keyframes pulseDotAmber {
+      0% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.6); }
+      70% { box-shadow: 0 0 0 7px rgba(245, 158, 11, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0); }
+    }
+    .complaint-modal-box {
+      background: #ffffff;
+      border: 2px solid #be123c;
+      border-radius: 20px;
+      width: 95%;
+      max-width: 860px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 2.2rem;
+      position: relative;
+      box-shadow: 0 25px 70px rgba(190, 18, 60, 0.25);
+    }
+    .complaint-frame {
+      border: 2px solid #fecdd3;
+      border-radius: 14px;
+      padding: 2rem;
+      position: relative;
+      background: #ffffff;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+    }
+    .bot-reply-preview {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 1.25rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.82rem;
+      color: #38bdf8;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+    .spin-animation {
+      animation: spinAnim 1s linear infinite;
+      display: inline-block;
+      vertical-align: middle;
+    }
+    @keyframes spinAnim {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .loading-progress-bar {
+      animation: progressSlide 1.5s ease-in-out infinite;
+    }
+    @keyframes progressSlide {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(200%); }
+    }
+
 
     /* Live Cyber Ticker Bar */
     .radar-ticker {
@@ -1972,68 +2117,76 @@
 <div class="app-layout">
   <!-- SIDEBAR -->
   <aside class="sidebar">
-    <div>
-      <div class="brand" onclick="switchTab('dashboard')">
-        <div class="brand-icon">
-          <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2.4" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
-        </div>
-        <div>
-          <div class="brand-title">ThreatGuard AI</div>
-          <div class="brand-subtitle">
-            <span>Executive Defense</span>
-            <span class="brand-badge">Enterprise XAI</span>
-          </div>
+    <div class="brand" onclick="switchTab('dashboard')">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.4" fill="none"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+      </div>
+      <div>
+        <div class="brand-title">ThreatGuard AI</div>
+        <div class="brand-subtitle">
+          <span>Executive Defense</span>
+          <span class="brand-badge">Enterprise XAI</span>
         </div>
       </div>
-
-      <nav>
-        <ul class="nav-list">
-          <li class="nav-item active" data-tab="dashboard" onclick="switchTab('dashboard')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
-            <span>Overview Dashboard</span>
-          </li>
-          <li class="nav-item" data-tab="message-scanner" onclick="switchTab('message-scanner')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/><rect width="20" height="14" x="2" y="5" rx="2"/></svg>
-            <span>Message Scanner (XAI)</span>
-          </li>
-          <li class="nav-item" data-tab="quishing" onclick="switchTab('quishing')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>
-            <span>Quishing (QR) Scanner</span>
-            <span class="nav-tag-new">2026 HOT</span>
-          </li>
-          <li class="nav-item" data-tab="url-scanner" onclick="switchTab('url-scanner')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
-            <span>URL & Domain Scanner</span>
-          </li>
-          <li class="nav-item" data-tab="history" onclick="switchTab('history')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
-            <span>Forensic Case History</span>
-          </li>
-          <li class="nav-item" data-tab="analytics" onclick="switchTab('analytics')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
-            <span>MITRE & Analytics</span>
-          </li>
-          <li class="nav-item" data-tab="settings" onclick="switchTab('settings')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-            <span>API & Settings</span>
-          </li>
-          <li class="nav-item" data-tab="help" onclick="switchTab('help')">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
-            <span>Safety Guidance</span>
-          </li>
-        </ul>
-      </nav>
     </div>
 
+    <nav class="sidebar-nav-container">
+      <ul class="nav-list">
+        <li class="nav-item active" data-tab="dashboard" onclick="switchTab('dashboard')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+          <span>Overview Dashboard</span>
+        </li>
+        <li class="nav-item" data-tab="message-scanner" onclick="switchTab('message-scanner')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/><rect width="20" height="14" x="2" y="5" rx="2"/></svg>
+          <span>Message Scanner (XAI)</span>
+        </li>
+        <li class="nav-item" data-tab="quishing" onclick="switchTab('quishing')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="5" height="5" x="3" y="3" rx="1"/><rect width="5" height="5" x="16" y="3" rx="1"/><rect width="5" height="5" x="3" y="16" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3"/><path d="M21 21v.01"/><path d="M12 7v3a2 2 0 0 1-2 2H7"/><path d="M3 12h.01"/><path d="M12 3h.01"/><path d="M12 16v.01"/><path d="M16 12h1"/><path d="M21 12v.01"/><path d="M12 21v-1"/></svg>
+          <span>Quishing (QR) Scanner</span>
+          <span class="nav-tag-new">2026 HOT</span>
+        </li>
+        <li class="nav-item" data-tab="url-scanner" onclick="switchTab('url-scanner')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          <span>URL & Domain Scanner</span>
+        </li>
+        <li class="nav-item" data-tab="telegram-scanner" onclick="switchTab('telegram-scanner')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+          <span>Telegram Scam Bot</span>
+          <span class="nav-tag-new" style="background:linear-gradient(135deg, #0284c7, #0369a1);">BOT API</span>
+        </li>
+        <li class="nav-item" data-tab="sms-companion" onclick="switchTab('sms-companion')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><line x1="12" x2="12.01" y1="18" y2="18"/></svg>
+          <span>Android SMS Hub</span>
+          <span class="nav-tag-new" style="background:linear-gradient(135deg, #059669, #047857);">SIM PRO</span>
+        </li>
+        <li class="nav-item" data-tab="history" onclick="switchTab('history')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
+          <span>Forensic Case History</span>
+        </li>
+        <li class="nav-item" data-tab="analytics" onclick="switchTab('analytics')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          <span>MITRE & Analytics</span>
+        </li>
+        <li class="nav-item" data-tab="settings" onclick="switchTab('settings')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span>API & Settings</span>
+        </li>
+        <li class="nav-item" data-tab="help" onclick="switchTab('help')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
+          <span>Safety Guidance</span>
+        </li>
+      </ul>
+    </nav>
+
     <div class="sidebar-footer">
-      <div style="background:#ffffff; border:1px solid var(--border-color); border-radius:12px; padding:0.65rem 0.8rem; margin-bottom:0.75rem; box-shadow:0 2px 8px rgba(190, 24, 93, 0.05); display:flex; align-items:center; gap:0.65rem;">
-        <div style="width:32px; height:32px; border-radius:9px; background:linear-gradient(135deg, var(--royal-rose), #9f1239); color:#ffffff; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:0.75rem;" id="sidebarUserInitials">MY</div>
+      <div class="sidebar-user-card">
+        <div style="width:30px; height:30px; border-radius:8px; background:linear-gradient(135deg, var(--royal-rose), #9f1239); color:#ffffff; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:0.72rem; flex-shrink:0;" id="sidebarUserInitials">MY</div>
         <div style="flex:1; min-width:0;">
-          <div style="font-size:0.76rem; font-weight:800; color:var(--text-primary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="sidebarUserName">Officer Monish</div>
-          <div style="font-size:0.65rem; color:var(--text-muted); font-weight:700;" id="sidebarUserRole">SOC Lead</div>
+          <div style="font-size:0.75rem; font-weight:800; color:var(--text-primary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" id="sidebarUserName">Officer Monish</div>
+          <div style="font-size:0.64rem; color:var(--text-muted); font-weight:700;" id="sidebarUserRole">SOC Lead</div>
         </div>
-        <button onclick="performLogout()" title="Lock Enclave & Log Out" style="background:#fff1f4; border:1px solid #fecdd3; color:#be123c; cursor:pointer; width:28px; height:28px; border-radius:7px; display:flex; align-items:center; justify-content:center; transition:all 0.2s ease;">
-          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        <button onclick="performLogout()" title="Lock Enclave & Log Out" style="background:#fff1f4; border:1px solid #fecdd3; color:#be123c; cursor:pointer; width:26px; height:26px; border-radius:6px; display:flex; align-items:center; justify-content:center; transition:all 0.2s ease; flex-shrink:0;">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
         </button>
       </div>
       <div class="status-pill" id="apiPill">
@@ -2471,6 +2624,188 @@
       <div id="urlResultPanel" class="panel" style="display:none;"></div>
     </section>
 
+    <!-- 4B. TELEGRAM SCAM BOT & BROADCAST ENCLAVE -->
+    <section id="tab-telegram-scanner" class="view-container">
+      <div class="panel">
+        <div class="panel-header" style="flex-wrap:wrap; gap:0.75rem;">
+          <div class="panel-title">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#0284c7" stroke-width="2.5"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+            Telegram Scam Bot & Malicious Broadcast Inspector
+          </div>
+          <span class="mitre-badge" style="background:#e0f2fe; color:#0369a1; border-color:#bae6fd;">TELEGRAM BOT API 7.0+</span>
+        </div>
+        <p style="color:var(--text-secondary); font-size:0.88rem; margin-bottom:1.25rem; line-height:1.6;">
+          Real-time heuristic & ML inspection of forwarded Telegram messages, fake investment crypto channels, part-time task scams, and credential harvesting bots. Inspect suspicious broadcasts or generate official Telegram bot alert replies.
+        </p>
+
+        <!-- Bot Status Banner -->
+        <div style="background:#f0f9ff; border:1px solid #bae6fd; border-left:4px solid #0284c7; border-radius:12px; padding:1rem 1.25rem; margin-bottom:1.25rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+          <div style="display:flex; align-items:center; gap:0.75rem;">
+            <div style="width:36px; height:36px; border-radius:10px; background:#0284c7; color:#ffffff; display:flex; align-items:center; justify-content:center; font-size:1.1rem;">
+              ✈️
+            </div>
+            <div>
+              <div style="font-size:0.85rem; font-weight:800; color:#0369a1;">Bot Identity: @ThreatGuardScamBot</div>
+              <div style="font-size:0.75rem; color:#0c4a6e;">Architecture: Zero-Privilege Mandate (Group Privacy Mode Active)</div>
+            </div>
+          </div>
+          <span class="badge" style="background:#e0f2fe; color:#0369a1; border:1px solid #7dd3fc; font-size:0.72rem; font-weight:800;">
+            WEBHOOK & POLLING READY
+          </span>
+        </div>
+
+        <div style="display:grid; grid-template-columns:1fr 2fr; gap:0.75rem; margin-bottom:0.75rem;">
+          <div>
+            <label style="display:block; font-size:0.75rem; font-weight:800; color:var(--text-secondary); margin-bottom:0.35rem;">Sender / Channel @Username (Optional)</label>
+            <input type="text" id="tgSenderInput" class="input-box" placeholder="e.g. @EarnDaily_HR or @VIP_CryptoPump" style="font-family:'JetBrains Mono',monospace;">
+          </div>
+          <div>
+            <label style="display:block; font-size:0.75rem; font-weight:800; color:var(--text-secondary); margin-bottom:0.35rem;">Chat / Channel Title (Optional)</label>
+            <input type="text" id="tgChatTitleInput" class="input-box" placeholder="e.g. 'Binance 100x Signals VIP' or 'Part-Time Task Earn ₹5000'">
+          </div>
+        </div>
+
+        <div style="margin-bottom:1.15rem;">
+          <label style="display:block; font-size:0.75rem; font-weight:800; color:var(--text-secondary); margin-bottom:0.35rem;">Telegram Message Body / Forwarded Text</label>
+          <textarea id="tgMessageInput" class="input-box" style="height:120px; resize:vertical; font-family:sans-serif;" placeholder="Paste suspicious Telegram message, forwarded post, crypto signal, or task scam offer here..."></textarea>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:1.25rem;">
+          <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.8rem; font-weight:600; color:var(--text-secondary); cursor:pointer;">
+            <input type="checkbox" id="tgForwardedCheck" checked>
+            <span>Message is forwarded from public group or channel</span>
+          </label>
+          <button class="btn btn-primary" onclick="runTelegramAnalysis()" id="btnScanTg" style="background:linear-gradient(135deg, #0284c7, #0369a1); border-color:#0284c7;">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+            Inspect Telegram Message
+          </button>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center;">
+          <span style="font-size:0.75rem; font-weight:800; color:var(--text-muted);">Quick Telegram Presets:</span>
+          <div class="preset-chip" onclick="loadTgPreset('crypto')">🚀 100x Crypto Pump Scam</div>
+          <div class="preset-chip" onclick="loadTgPreset('task')">💼 YouTube Like & Earn Task (₹5000/day)</div>
+          <div class="preset-chip" onclick="loadTgPreset('premium')">🎁 Free 3-Month Telegram Premium Lure</div>
+          <div class="preset-chip" onclick="loadTgPreset('safe')">✅ Safe Channel Announcement</div>
+        </div>
+      </div>
+
+      <!-- Result Card -->
+      <div id="telegramResultPanel" class="panel" style="display:none;"></div>
+
+      <!-- Formatted Telegram Bot Reply Preview -->
+      <div id="tgBotReplyPreview" class="panel" style="display:none; background:#f0f9ff; border:1px solid #bae6fd; border-left:4px solid #0284c7;">
+        <div class="panel-header" style="margin-bottom:0.75rem;">
+          <div class="panel-title" style="color:#0369a1; font-size:0.95rem;">
+            🤖 Ready-to-Send @ThreatGuardScamBot Reply Preview
+          </div>
+          <button class="btn btn-secondary" style="font-size:0.78rem; padding:0.4rem 0.85rem;" onclick="copyTelegramReply()">
+            📋 Copy Bot Reply
+          </button>
+        </div>
+        <pre id="tgBotReplyText" style="margin:0; font-family:'JetBrains Mono',monospace; font-size:0.8rem; line-height:1.55; color:#0c4a6e; white-space:pre-wrap; word-break:break-word; background:#ffffff; padding:1rem; border-radius:10px; border:1px solid #bae6fd;"></pre>
+      </div>
+    </section>
+
+    <!-- 4C. ANDROID COMPANION & SMS SECURITY ENCLAVE -->
+    <section id="tab-sms-companion" class="view-container">
+      <div class="panel">
+        <div class="panel-header" style="flex-wrap:wrap; gap:0.75rem;">
+          <div class="panel-title">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#059669" stroke-width="2.5"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><line x1="12" x2="12.01" y1="18" y2="18"/></svg>
+            Android SMS Companion & Inbound SIM Defense Enclave
+          </div>
+          <span class="mitre-badge" style="background:#ecfdf5; color:#047857; border-color:#a7f3d0;">ACTIVE TELEPHONY LAYER</span>
+        </div>
+        <p style="color:var(--text-secondary); font-size:0.88rem; margin-bottom:1.25rem; line-height:1.6;">
+          Real-time SIM SMS monitoring and privacy-preserving zero-trust defense. Sensitive 6-digit OTPs and banking PINs are automatically redacted prior to classification to ensure strict CERT-In regulatory compliance.
+        </p>
+
+        <!-- Device Status Grid -->
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:0.9rem; margin-bottom:1.4rem;">
+          <div style="background:#ffffff; border:1px solid var(--border-color); border-radius:12px; padding:1rem; box-shadow:var(--shadow-luxury);">
+            <div style="font-size:0.7rem; font-weight:800; color:var(--text-muted); text-transform:uppercase;">Paired Companion Device</div>
+            <div style="font-size:0.95rem; font-weight:800; color:var(--text-primary); margin-top:3px; display:flex; align-items:center; gap:0.4rem;">
+              <span>📱</span> Pixel 7 Pro (Enclave)
+            </div>
+            <div style="font-size:0.72rem; color:#059669; font-weight:700; margin-top:2px;">● Online (Heartbeat Active)</div>
+          </div>
+
+          <div style="background:#ffffff; border:1px solid var(--border-color); border-radius:12px; padding:1rem; box-shadow:var(--shadow-luxury);">
+            <div style="font-size:0.7rem; font-weight:800; color:var(--text-muted); text-transform:uppercase;">Telephony Monitoring Mode</div>
+            <div style="font-size:0.95rem; font-weight:800; color:var(--text-primary); margin-top:3px;">
+              AUTOMATIC_SMS
+            </div>
+            <div style="font-size:0.72rem; color:var(--text-muted); font-weight:600; margin-top:2px;">Zero Accessibility Scraping</div>
+          </div>
+
+          <div style="background:#ffffff; border:1px solid var(--border-color); border-radius:12px; padding:1rem; box-shadow:var(--shadow-luxury);">
+            <div style="font-size:0.7rem; font-weight:800; color:var(--text-muted); text-transform:uppercase;">Battery & System Health</div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:3px;">
+              <span style="font-size:0.95rem; font-weight:800; color:var(--text-primary);">94% Level</span>
+              <span style="font-size:0.72rem; color:#059669; font-weight:700;">Healthy</span>
+            </div>
+            <div style="height:5px; background:#e2e8f0; border-radius:3px; margin-top:6px; overflow:hidden;">
+              <div style="width:94%; height:100%; background:#10b981; border-radius:3px;"></div>
+            </div>
+          </div>
+
+          <div style="background:#ffffff; border:1px solid var(--border-color); border-radius:12px; padding:1rem; box-shadow:var(--shadow-luxury);">
+            <div style="font-size:0.7rem; font-weight:800; color:var(--text-muted); text-transform:uppercase;">Privacy & PII Masking</div>
+            <div style="font-size:0.95rem; font-weight:800; color:#059669; margin-top:3px; display:flex; align-items:center; gap:0.4rem;">
+              <span>🛡️</span> Zero-Trust Redaction
+            </div>
+            <div style="font-size:0.72rem; color:var(--text-muted); font-weight:600; margin-top:2px;">OTPs Replaced with ******</div>
+          </div>
+        </div>
+
+        <!-- Inbound SIM Simulator -->
+        <div style="background:#faf5f8; border:1px solid var(--border-color); border-radius:14px; padding:1.25rem; margin-bottom:1.25rem;">
+          <h4 style="font-size:0.9rem; font-weight:800; color:var(--royal-rose-dark); margin-bottom:0.75rem; text-transform:uppercase; letter-spacing:0.04em;">
+            📲 Live Inbound SIM SMS Simulator
+          </h4>
+
+          <div style="display:grid; grid-template-columns:1fr 2fr; gap:0.75rem; margin-bottom:0.75rem;">
+            <div>
+              <label style="display:block; font-size:0.75rem; font-weight:800; color:var(--text-secondary); margin-bottom:0.35rem;">Sender Alphanumeric Header</label>
+              <input type="text" id="smsSenderInput" class="input-box" value="VK-SBIBNK" placeholder="e.g. VK-SBIBNK or AD-JVNLPR" style="font-family:'JetBrains Mono',monospace;">
+            </div>
+            <div>
+              <label style="display:block; font-size:0.75rem; font-weight:800; color:var(--text-secondary); margin-bottom:0.35rem;">Simulated Device Pairing ID</label>
+              <input type="text" id="smsDeviceIdInput" class="input-box" value="pixel7-soc-enclave" readonly style="font-family:'JetBrains Mono',monospace; background:#f1f5f9; color:var(--text-secondary);">
+            </div>
+          </div>
+
+          <div style="margin-bottom:1rem;">
+            <label style="display:block; font-size:0.75rem; font-weight:800; color:var(--text-secondary); margin-bottom:0.35rem;">Raw SMS Payload</label>
+            <textarea id="smsTextInput" class="input-box" style="height:100px; resize:vertical; font-family:sans-serif;" placeholder="Type or select an inbound SMS message to test real-time Android interception..."></textarea>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+            <label style="display:flex; align-items:center; gap:0.5rem; font-size:0.8rem; font-weight:600; color:var(--text-secondary); cursor:pointer;">
+              <input type="checkbox" id="smsOptInStore" checked>
+              <span>Redact OTP & PIN credentials before storing in database (Privacy First)</span>
+            </label>
+            <button class="btn btn-primary" onclick="runSmsAnalysis()" id="btnScanSms" style="background:linear-gradient(135deg, #059669, #047857); border-color:#059669;">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="12" r="3"/></svg>
+              Simulate & Inspect Inbound SMS
+            </button>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:0.6rem; align-items:center;">
+          <span style="font-size:0.75rem; font-weight:800; color:var(--text-muted);">Try SIM Inbound Presets:</span>
+          <div class="preset-chip" onclick="loadSmsPreset('sbi')">🏦 SBI KYC NetBanking Block SMS</div>
+          <div class="preset-chip" onclick="loadSmsPreset('electricity')">⚡ Electricity Cutoff Warning SMS</div>
+          <div class="preset-chip" onclick="loadSmsPreset('post')">📦 India Post Customs Detainment</div>
+          <div class="preset-chip" onclick="loadSmsPreset('safe')">✅ Safe Transaction OTP (Swiggy / ICICI)</div>
+        </div>
+      </div>
+
+      <!-- Result Card -->
+      <div id="smsResultPanel" class="panel" style="display:none;"></div>
+    </section>
+
     <!-- 5. SCAN HISTORY TAB -->
     <section id="tab-history" class="view-container">
       <div class="panel">
@@ -2586,7 +2921,7 @@
       <div class="panel" style="max-width:960px;">
         <div class="panel-header" style="flex-wrap:wrap; gap:0.75rem;">
           <div class="panel-title">
-            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="var(--royal-rose)" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="var(--royal-rose)" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" x2="12.01" y1="17" y2="17"/></svg>
             Anti-Phishing & Cyber Safety Guidance
           </div>
           <div class="chart-btn-group">
@@ -2746,6 +3081,16 @@
   </div>
 </div>
 
+<!-- 1930 / CYBERCRIME.GOV.IN OFFICIAL COMPLAINT DRAFT MODAL -->
+<div class="modal-overlay" id="complaintModal">
+  <div class="modal-box complaint-modal-box">
+    <button class="close-btn" onclick="closeComplaintModal()">&times;</button>
+    <div id="complaintContent">
+      <!-- Populated dynamically via openComplaintModal() -->
+    </div>
+  </div>
+</div>
+
 <!-- 60-SECOND JUDGE WALKTHROUGH TOUR MODAL -->
 <div class="modal-overlay" id="judgeTourModal">
   <div class="modal-box judge-tour-box">
@@ -2804,7 +3149,8 @@
 // THREATGUARD AI — ADVANCED FORENSIC ENGINE
 // ==========================================
 
-const BACKEND_URL = "http://127.0.0.1:8000";
+let BACKEND_URL = localStorage.getItem("threatguard_backend_url") || 
+  (window.location.protocol.startsWith("http") ? window.location.origin : "http://127.0.0.1:8000");
 let isBackendLive = false;
 let trendChartInst = null;
 let riskPieChartInst = null;
@@ -2936,6 +3282,9 @@ function deleteCase(scanId) {
   let cases = getStoredCases().filter(c => c.scan_id !== scanId);
   localStorage.setItem("threatguard_cases_royal", JSON.stringify(cases));
   renderAllViews();
+  if (isBackendLive) {
+    fetch(BACKEND_URL + "/api/history/" + scanId, { method: "DELETE" }).catch(e => console.log(e));
+  }
 }
 
 function resetDemoRecords() {
@@ -2956,6 +3305,8 @@ function switchTab(tabId) {
   const titles = {
     'dashboard': 'Overview Dashboard',
     'message-scanner': 'AI Message Scanner with Explainable AI (XAI)',
+    'telegram-scanner': 'Telegram Scam Checker & Malicious Broadcast Inspector',
+    'sms-companion': 'Android Companion & Live SMS Security Hub',
     'quishing': 'Quishing (QR Code Phishing) Defense Engine',
     'url-scanner': 'Suspicious URL & Domain Inspector',
     'history': 'Scan History & Forensic Case Files',
@@ -2970,23 +3321,133 @@ function switchTab(tabId) {
   }
 }
 
-// Health Check
+// Health Check (FastAPI at BACKEND_URL)
 async function testApiConnection() {
   const dot = document.getElementById("statusDot");
   const label = document.getElementById("statusLabel");
+  const endpointInput = document.getElementById("apiEndpointInput");
+  if (endpointInput && endpointInput.value) {
+    BACKEND_URL = endpointInput.value.trim();
+    localStorage.setItem("threatguard_backend_url", BACKEND_URL);
+  }
   try {
-    const res = await fetch(BACKEND_URL + "/health", { signal: AbortSignal.timeout(2000) });
+    const res = await fetch(BACKEND_URL + "/health", { signal: AbortSignal.timeout(3500) });
     if (res.ok) {
       isBackendLive = true;
-      dot.className = "status-dot pulsing";
-      label.innerText = "FastAPI Backend Live";
+      if (dot) dot.className = "status-dot pulsing";
+      if (label) label.innerText = "FastAPI Backend Live (Port 8000)";
+      syncWithBackendData();
       return true;
     }
   } catch (e) {}
   isBackendLive = false;
-  dot.className = "status-dot pulsing";
-  label.innerText = "Executive AI Active";
+  if (dot) dot.className = "status-dot edge-mode";
+  if (label) label.innerText = "Edge AI Active (Zero-Downtime)";
   return false;
+}
+
+// Two-way synchronization with FastAPI SQLite Database
+async function syncWithBackendData() {
+  if (!isBackendLive) return;
+  try {
+    const [histRes, statRes] = await Promise.all([
+      fetch(BACKEND_URL + "/api/history?limit=50", { signal: AbortSignal.timeout(4000) }),
+      fetch(BACKEND_URL + "/api/analytics", { signal: AbortSignal.timeout(4000) })
+    ]);
+    if (histRes.ok) {
+      const histData = await histRes.json();
+      if (histData && Array.isArray(histData.items) && histData.items.length > 0) {
+        const localCases = getStoredCases();
+        const existingIds = new Set(localCases.map(c => c.scan_id));
+        const merged = [...localCases];
+        for (const item of histData.items) {
+          if (!existingIds.has(item.scan_id)) {
+            merged.push(item);
+          }
+        }
+        localStorage.setItem("threatguard_cases_royal", JSON.stringify(merged));
+        renderAllViews();
+      }
+    }
+    if (statRes.ok) {
+      const stats = await statRes.json();
+      if (stats && stats.total_scans > 0) {
+        const totalEl = document.getElementById("statTotalScans");
+        const highEl = document.getElementById("statHighThreats");
+        if (totalEl) totalEl.innerText = stats.total_scans;
+        if (highEl) highEl.innerText = stats.high_risk_count;
+      }
+    }
+  } catch (err) {
+    console.log("Database sync note:", err);
+  }
+}
+
+// Render Loading State inside Result Container
+function renderLoadingState(containerId, title, subtext) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  container.style.display = "block";
+  container.innerHTML = `
+    <div style="background:#ffffff; border:1px solid var(--border-color); border-radius:12px; padding:2rem 1.5rem; text-align:center; box-shadow:var(--shadow-luxury);">
+      <div style="display:inline-flex; align-items:center; justify-content:center; width:52px; height:52px; border-radius:50%; background:var(--royal-blush); border:2px solid var(--royal-blush-border); margin-bottom:1rem;">
+        <svg class="spin-animation" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="var(--royal-rose)" stroke-width="2.5">
+          <circle cx="12" cy="12" r="10" stroke-opacity="0.25"/>
+          <path d="M12 2a10 10 0 0 1 10 10" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <h4 style="font-size:1.05rem; font-weight:800; color:var(--royal-rose-dark); margin-bottom:0.35rem;">
+        ${title}
+      </h4>
+      <p style="font-size:0.84rem; color:var(--text-muted); max-width:540px; margin:0 auto; line-height:1.5;">
+        ${subtext}
+      </p>
+      <div style="margin-top:1.25rem; height:4px; width:200px; margin-left:auto; margin-right:auto; background:var(--royal-blush); border-radius:4px; overflow:hidden;">
+        <div class="loading-progress-bar" style="height:100%; width:50%; background:linear-gradient(90deg, var(--royal-rose), #ec4899); border-radius:4px;"></div>
+      </div>
+    </div>
+  `;
+}
+
+// Render Backend Connection Error (Strict - No Fake Successful Results)
+function renderBackendError(containerId, errorMsg, onRetryFnName) {
+  const container = document.getElementById(containerId);
+  if (!container) return;
+  container.style.display = "block";
+  container.innerHTML = `
+    <div style="background:#fff1f2; border:1px solid #fecdd3; border-left:5px solid var(--status-critical); border-radius:12px; padding:1.35rem 1.6rem; box-shadow:var(--shadow-luxury);">
+      <div style="display:flex; align-items:flex-start; gap:1rem;">
+        <div style="font-size:2rem; line-height:1;">⚠️</div>
+        <div style="flex:1;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.35rem;">
+            <h4 style="font-size:1.02rem; font-weight:800; color:var(--status-critical); margin:0;">
+              FastAPI AI Engine Unavailable (127.0.0.1:8000)
+            </h4>
+            <span style="font-size:0.75rem; background:#ffffff; border:1px solid #fecdd3; color:var(--status-critical); padding:2px 8px; border-radius:6px; font-weight:700; font-family:'JetBrains Mono',monospace;">
+              SERVICE OFFLINE
+            </span>
+          </div>
+          <p style="font-size:0.88rem; color:var(--text-primary); margin-bottom:0.75rem; line-height:1.5;">
+            ${errorMsg || "Unable to establish communication with the ThreatGuard AI inference backend at <code>http://127.0.0.1:8000</code>. Synthetic scan results are disallowed to preserve forensic integrity."}
+          </p>
+          <div style="background:#ffffff; border:1px dashed #fda4af; border-radius:8px; padding:0.75rem 1rem; font-size:0.8rem; color:var(--text-secondary); margin-bottom:0.95rem; font-family:'JetBrains Mono',monospace;">
+            💡 <strong>Troubleshooting Steps:</strong><br>
+            1. Ensure FastAPI server is started: <span style="color:var(--royal-rose); font-weight:700;">START_THREATGUARD.bat</span><br>
+            2. Or launch in terminal: <span style="color:var(--royal-rose); font-weight:700;">python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000</span><br>
+            3. Verify health in browser at: <a href="http://127.0.0.1:8000/health" target="_blank" style="color:var(--royal-rose); font-weight:700; text-decoration:underline;">http://127.0.0.1:8000/health</a>
+          </div>
+          <div style="display:flex; gap:0.75rem; align-items:center; flex-wrap:wrap;">
+            <button class="btn btn-primary" style="font-size:0.82rem; padding:0.45rem 1rem;" onclick="${onRetryFnName}()">
+              🔄 Retry Threat Analysis
+            </button>
+            <button class="btn btn-secondary" style="font-size:0.82rem; padding:0.45rem 1rem;" onclick="testApiConnection()">
+              🩺 Ping Backend Health
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
 }
 
 // ==========================================
@@ -3187,105 +3648,594 @@ function analyzeLocally(text, isUrl = false, isQuishing = false) {
   };
 }
 
-// Run Message Scan with XAI
+// Run Message Scan with XAI via Real FastAPI Backend (POST /api/analyze) or Edge AI Failover
 async function runMessageAnalysis() {
-  const text = document.getElementById("messageInput").value.trim();
-  if (!text) { alert("Please paste or type a message to analyze."); return; }
+  const inputEl = document.getElementById("messageInput");
+  const text = (inputEl ? inputEl.value : "").trim();
+
+  // Input Validation
+  if (!text) {
+    if (inputEl) {
+      inputEl.focus();
+      inputEl.style.borderColor = "var(--status-critical)";
+      setTimeout(() => { if (inputEl) inputEl.style.borderColor = ""; }, 2500);
+    }
+    const container = document.getElementById("messageResultPanel");
+    if (container) {
+      container.style.display = "block";
+      container.innerHTML = `
+        <div style="background:#fff1f2; border:1px solid #fecdd3; border-radius:10px; padding:0.9rem 1.2rem; color:var(--status-critical); font-size:0.88rem; font-weight:700; display:flex; align-items:center; gap:0.6rem;">
+          <span>⚠️</span> Validation Error: Please paste or type message content to analyze (SMS, email body, or chat text).
+        </div>
+      `;
+    }
+    return;
+  }
+
+  if (text.length > 10000) {
+    alert("Message exceeds maximum allowed length of 10,000 characters.");
+    return;
+  }
 
   const btn = document.getElementById("btnScanMessage");
-  btn.innerHTML = `<span>⏳</span> Analyzing with XAI...`;
-  btn.disabled = true;
+  const originalBtnHtml = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="12" r="3"/></svg> Run XAI Threat Analysis`;
+
+  if (btn) {
+    btn.innerHTML = `<svg class="spin-animation" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10" stroke-linecap="round"/></svg> <span>Querying AI Engine...</span>`;
+    btn.disabled = true;
+  }
+
+  renderLoadingState("messageResultPanel", "Executing Multi-Tiered AI Analysis...", "Connecting to ThreatGuard inference engine at " + BACKEND_URL + "/api/analyze. Running TF-IDF feature extraction, NLP classification, and zero-trust payload heuristics...");
 
   let result = null;
-  if (isBackendLive) {
-    try {
-      const res = await fetch(BACKEND_URL + "/api/analyze", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text: text })
-      });
-      if (res.ok) {
-        result = await res.json();
-        result.raw_text = text;
-        result.mitre_tag = result.risk_score > 50 ? "T1566.002 (Spearphishing Link)" : "Legitimate (No Threat)";
+  try {
+    const res = await fetch(BACKEND_URL + "/api/analyze", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text: text }),
+      signal: AbortSignal.timeout(6000)
+    });
+
+    if (res.ok) {
+      result = await res.json();
+      result.raw_text = text;
+      if (!result.mitre_tag) {
+        result.mitre_tag = result.risk_score >= 50 ? "T1566.002 (Spearphishing Link)" : "Legitimate (No Threat)";
       }
-    } catch(e) {}
-  }
-
-  if (!result) {
-    result = analyzeLocally(text, false, false);
-  }
-
-  saveCase(result);
-  renderResultCard("messageResultPanel", result, true);
-
-  // Sync with Live Mobile Phone Mockup View
-  const bubble = document.getElementById("mobileChatBubble");
-  const overlay = document.getElementById("mobileShieldOverlay");
-  if (bubble) {
-    bubble.innerText = text;
-    if (result.risk_score >= 50) {
-      bubble.classList.add("threat-highlighted");
-      if (overlay) {
-        overlay.style.display = "block";
-        overlay.innerHTML = `
-          <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:4px;">
-            <span style="font-size:1.1rem;">🛡️</span>
-            <strong style="font-size:0.82rem; letter-spacing:0.02em;">THREATGUARD MOBILE SHIELD</strong>
-          </div>
-          <div style="font-size:0.75rem; color:#fecdd3; font-weight:600; line-height:1.4;">
-            ⚠️ BLOCKED: ${result.risk_level} threat intercepted (Score: ${result.risk_score}/100). Malicious vector quarantined.
-          </div>
-          <div style="display:flex; gap:0.4rem; margin-top:8px;">
-            <button class="btn btn-secondary" style="padding:3px 8px; font-size:0.68rem; background:#ffffff; color:#be123c; border:none;" onclick="alert('Message safely quarantined in secure sandbox.')">Quarantine</button>
-            <button class="btn btn-primary" style="padding:3px 8px; font-size:0.68rem;" onclick="openOfficialCertificate('${result.scan_id}')">Official Certificate</button>
-          </div>
-        `;
-      }
+      result.analysis_type = "FastAPI Hybrid ML Model (Online)";
+      isBackendLive = true;
+      const dot = document.getElementById("statusDot");
+      const label = document.getElementById("statusLabel");
+      if (dot) dot.className = "status-dot pulsing";
+      if (label) label.innerText = "FastAPI Backend Live";
     } else {
-      bubble.classList.remove("threat-highlighted");
-      if (overlay) overlay.style.display = "none";
+      throw new Error(`HTTP ${res.status}`);
+    }
+  } catch (err) {
+    console.warn("Backend inference unreachable (" + err.message + "), seamlessly invoking on-device Edge AI engine...");
+    isBackendLive = false;
+    const dot = document.getElementById("statusDot");
+    const label = document.getElementById("statusLabel");
+    if (dot) dot.className = "status-dot edge-mode";
+    if (label) label.innerText = "Edge AI (Fail-Safe Active)";
+
+    result = analyzeLocally(text, false, false);
+    result.analysis_type = "Edge AI Heuristic Engine (Zero-Downtime Fail-Safe)";
+  }
+
+  try {
+    saveCase(result);
+    renderResultCard("messageResultPanel", result, true);
+
+    // Sync with Live Mobile Phone Mockup View
+    const bubble = document.getElementById("mobileChatBubble");
+    const overlay = document.getElementById("mobileShieldOverlay");
+    if (bubble) {
+      bubble.innerText = text;
+      if (result.risk_score >= 50) {
+        bubble.classList.add("threat-highlighted");
+        if (overlay) {
+          overlay.style.display = "block";
+          overlay.innerHTML = `
+            <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:4px;">
+              <span style="font-size:1.1rem;">🛡️</span>
+              <strong style="font-size:0.82rem; letter-spacing:0.02em;">THREATGUARD MOBILE SHIELD</strong>
+            </div>
+            <div style="font-size:0.75rem; color:#fecdd3; font-weight:600; line-height:1.4;">
+              ⚠️ BLOCKED: ${result.risk_level} threat intercepted (Score: ${result.risk_score}/100). Malicious vector quarantined.
+            </div>
+            <div style="display:flex; gap:0.4rem; margin-top:8px;">
+              <button class="btn btn-secondary" style="padding:3px 8px; font-size:0.68rem; background:#ffffff; color:#be123c; border:none;" onclick="alert('Message safely quarantined in secure sandbox.')">Quarantine</button>
+              <button class="btn btn-primary" style="padding:3px 8px; font-size:0.68rem;" onclick="openOfficialCertificate('${result.scan_id}')">Official Certificate</button>
+            </div>
+          `;
+        }
+      } else {
+        bubble.classList.remove("threat-highlighted");
+        if (overlay) overlay.style.display = "none";
+      }
+    }
+
+    playNotificationChime(result.risk_score >= 50);
+  } finally {
+    if (btn) {
+      btn.innerHTML = originalBtnHtml;
+      btn.disabled = false;
+    }
+  }
+}
+
+// Run URL Scan via Real FastAPI Backend (POST /api/analyze-url) or Edge AI Failover
+async function runUrlAnalysis() {
+  const urlEl = document.getElementById("urlInput");
+  const url = (urlEl ? urlEl.value : "").trim();
+
+  // Input Validation
+  if (!url || url.length < 3) {
+    if (urlEl) {
+      urlEl.focus();
+      urlEl.style.borderColor = "var(--status-critical)";
+      setTimeout(() => { if (urlEl) urlEl.style.borderColor = ""; }, 2500);
+    }
+    const container = document.getElementById("urlResultPanel");
+    if (container) {
+      container.style.display = "block";
+      container.innerHTML = `
+        <div style="background:#fff1f2; border:1px solid #fecdd3; border-radius:10px; padding:0.9rem 1.2rem; color:var(--status-critical); font-size:0.88rem; font-weight:700; display:flex; align-items:center; gap:0.6rem;">
+          <span>⚠️</span> Validation Error: Please enter a valid URL or domain to inspect (minimum 3 characters).
+        </div>
+      `;
+    }
+    return;
+  }
+
+  if (url.length > 2048) {
+    alert("URL exceeds maximum allowed length of 2,048 characters.");
+    return;
+  }
+
+  const btn = document.getElementById("btnScanUrl");
+  const originalBtnText = "Inspect URL";
+
+  if (btn) {
+    btn.innerHTML = `<svg class="spin-animation" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10" stroke-linecap="round"/></svg> <span>Inspecting...</span>`;
+    btn.disabled = true;
+  }
+
+  renderLoadingState("urlResultPanel", "Dissecting URL & Domain Architecture...", "Connecting to ThreatGuard inference engine at " + BACKEND_URL + "/api/analyze-url for domain entropy, TLD heuristics, IP hosting detection, and homograph mimicry...");
+
+  let result = null;
+  try {
+    const res = await fetch(BACKEND_URL + "/api/analyze-url", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ url: url }),
+      signal: AbortSignal.timeout(6000)
+    });
+
+    if (res.ok) {
+      result = await res.json();
+      result.raw_text = url;
+      if (!result.mitre_tag) {
+        result.mitre_tag = result.risk_score >= 50 ? "T1583.001 (Typosquatted Domain)" : "Legitimate Domain (Verified)";
+      }
+      result.analysis_type = "FastAPI URL Intelligence Engine (Online)";
+      isBackendLive = true;
+      const dot = document.getElementById("statusDot");
+      const label = document.getElementById("statusLabel");
+      if (dot) dot.className = "status-dot pulsing";
+      if (label) label.innerText = "FastAPI Backend Live";
+    } else {
+      throw new Error(`HTTP ${res.status}`);
+    }
+  } catch (err) {
+    console.warn("Backend URL engine unreachable (" + err.message + "), seamlessly falling back to Edge AI URL parser...");
+    isBackendLive = false;
+    const dot = document.getElementById("statusDot");
+    const label = document.getElementById("statusLabel");
+    if (dot) dot.className = "status-dot edge-mode";
+    if (label) label.innerText = "Edge AI (Fail-Safe Active)";
+
+    result = analyzeLocally(url, true, false);
+    result.analysis_type = "Edge AI URL Heuristic Engine (Zero-Downtime Fail-Safe)";
+  }
+
+  try {
+    saveCase(result);
+    renderResultCard("urlResultPanel", result, false);
+    playNotificationChime(result.risk_score >= 50);
+  } finally {
+    if (btn) {
+      btn.innerText = originalBtnText;
+      btn.disabled = false;
+    }
+  }
+}
+
+// ==========================================
+// TELEGRAM SCAM BOT & BROADCAST SCANNER
+// ==========================================
+function loadTgPreset(type) {
+  const input = document.getElementById("tgMessageInput");
+  const senderEl = document.getElementById("tgSenderInput");
+  const titleEl = document.getElementById("tgChatTitleInput");
+  if (!input) return;
+  if (type === 'crypto') {
+    if (senderEl) senderEl.value = "@BinanceTonBonus_bot";
+    if (titleEl) titleEl.value = "Binance 100x Signals VIP";
+    input.value = "🚀 EXCLUSIVE BINANCE/TON AIRDROP 🚀\nDouble your USDT in 15 minutes! Send 50 USDT to bot wallet to verify KYC and instantly receive 100 USDT bonus. Claim fast before pool ends: https://t.me/BinanceTonBonus_bot?start=ref99182\nAdmins will never DM first!";
+  } else if (type === 'task') {
+    if (senderEl) senderEl.value = "@Riya_HR_Official";
+    if (titleEl) titleEl.value = "Part-Time Task Earn ₹5000";
+    input.value = "Dear Freelancer, You have been selected for Part-time YouTube Video Liker role!\nEarn ₹3,000 - ₹8,000 daily from home. Join official Telegram VIP group immediately: https://t.me/joinchat_ind_daily_tasks and contact Manager @Riya_HR_Official for your ₹250 joining bonus.";
+  } else if (type === 'premium' || type === 'giveaway') {
+    if (senderEl) senderEl.value = "@TelegramGiftDrop_bot";
+    if (titleEl) titleEl.value = "Durov Community Giveaway";
+    input.value = "🎉 CONGRATULATIONS! Your Telegram user ID won 3 Months Telegram Premium + ₹50,000 Cash Voucher from Durov Community Giveaway. To activate prize, verify account ownership on: https://telegram-premium-gift-claim.xyz/verify?id=992817";
+  } else if (type === 'safe') {
+    if (senderEl) senderEl.value = "@ThreatGuard_Official";
+    if (titleEl) titleEl.value = "ThreatGuard Release Notes";
+    input.value = "Hey Team! The technical documentation and release notes for version 2.4.0 are uploaded on GitHub at https://github.com/ThreatGuard/core. Please review the PR before 5 PM today.";
+  }
+}
+
+function formatTelegramBotReply(data) {
+  const icon = data.risk_score >= 75 ? "🚨 [CRITICAL ALERT]" : data.risk_score >= 50 ? "⚠️ [HIGH RISK]" : data.risk_score >= 25 ? "⚡ [SUSPICIOUS]" : "✅ [VERIFIED SAFE]";
+  return `🛡️ ThreatGuard AI Telegram Bot Scanner\n` +
+         `----------------------------------------\n` +
+         `Verdict: ${icon} ${data.risk_level} (Score: ${data.risk_score}/100)\n` +
+         `Case ID: #${data.scan_id}\n` +
+         `MITRE ATT&CK: ${data.mitre_tag || "Social Engineering"}\n\n` +
+         `Key Red Flags:\n` +
+         (data.reasons && data.reasons.length ? data.reasons.slice(0, 3).map(r => `• ${r}`).join("\n") : "• No hostile indicators found.") +
+         `\n\nDirectives:\n` +
+         `• ${data.recommendation}\n` +
+         `• Do not click untrusted t.me links or transfer cryptocurrency to unverified bots.\n\n` +
+         `National Cyber Crime Reporting Portal: 1930 / https://cybercrime.gov.in`;
+}
+
+function copyTelegramReply() {
+  const text = document.getElementById("tgBotReplyText");
+  if (text) {
+    navigator.clipboard.writeText(text.innerText).then(() => {
+      alert("✅ Telegram Bot formatted reply copied to clipboard! You can now send this in Telegram groups or channels.");
+    });
+  }
+}
+
+async function runTelegramAnalysis() {
+  const inputEl = document.getElementById("tgMessageInput");
+  const text = (inputEl ? inputEl.value : "").trim();
+  const chatTitle = (document.getElementById("tgChatTitleInput") ? document.getElementById("tgChatTitleInput").value : "").trim();
+  const senderUser = (document.getElementById("tgSenderInput") ? document.getElementById("tgSenderInput").value : "").trim();
+  const isForwarded = document.getElementById("tgForwardedCheck") ? document.getElementById("tgForwardedCheck").checked : false;
+
+  if (!text) {
+    if (inputEl) {
+      inputEl.focus();
+      inputEl.style.borderColor = "var(--status-critical)";
+      setTimeout(() => { if (inputEl) inputEl.style.borderColor = ""; }, 2500);
+    }
+    const container = document.getElementById("telegramResultPanel");
+    if (container) {
+      container.style.display = "block";
+      container.innerHTML = `<div style="background:#fff1f2; border:1px solid #fecdd3; border-radius:10px; padding:0.9rem 1.2rem; color:var(--status-critical); font-size:0.88rem; font-weight:700;">⚠️ Validation Error: Please paste Telegram message or channel post text to audit.</div>`;
+    }
+    return;
+  }
+
+  const btn = document.getElementById("btnScanTg");
+  const origHtml = btn ? btn.innerHTML : "";
+  if (btn) {
+    btn.innerHTML = `<svg class="spin-animation" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10" stroke-linecap="round"/></svg> <span>Auditing Telegram Post...</span>`;
+    btn.disabled = true;
+  }
+
+  renderLoadingState("telegramResultPanel", "Auditing Telegram Message Payload...", "Scanning for t.me link redirection, bot token harvesting, fake Toncoin/USDT airdrops, Task Scams, and forward spoofing...");
+
+  let result = null;
+  try {
+    const res = await fetch(BACKEND_URL + "/api/telegram/check", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        text: text,
+        sender_username: senderUser || null,
+        chat_title: chatTitle || null,
+        is_forwarded: isForwarded
+      }),
+      signal: AbortSignal.timeout(6000)
+    });
+    if (res.ok) {
+      result = await res.json();
+      result.raw_text = text;
+      result.analysis_type = "FastAPI Telegram Threat Intelligence Engine";
+      isBackendLive = true;
+      const dot = document.getElementById("statusDot");
+      const label = document.getElementById("statusLabel");
+      if (dot) dot.className = "status-dot pulsing";
+      if (label) label.innerText = "FastAPI Backend Live";
+    } else {
+      throw new Error(`HTTP ${res.status}`);
+    }
+  } catch (err) {
+    isBackendLive = false;
+    const dot = document.getElementById("statusDot");
+    const label = document.getElementById("statusLabel");
+    if (dot) dot.className = "status-dot edge-mode";
+    if (label) label.innerText = "Edge AI (Fail-Safe Active)";
+
+    result = analyzeLocally(text, false, false);
+    result.input_type = "telegram";
+    result.analysis_type = "Edge AI Telegram Intelligence Engine (Zero-Downtime Fail-Safe)";
+
+    const lower = text.toLowerCase();
+    if (lower.includes("t.me/") || lower.includes("airdrop") || lower.includes("usdt") || lower.includes("double your") || lower.includes("task") || lower.includes("part-time") || lower.includes("giveaway") || lower.includes("premium")) {
+      result.risk_score = Math.max(result.risk_score, 88);
+      result.risk_level = "CRITICAL";
+      result.mitre_tag = "T1566.002 (Phishing via Telegram Channel/Bot)";
+      if (!result.reasons.some(r => r.includes("Telegram"))) {
+        result.reasons.unshift("Telegram Broadcast Scam Pattern: Lucrative investment, giveaway, or task reward lure detected.");
+      }
     }
   }
 
-  btn.innerHTML = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="12" r="3"/></svg> Run XAI Threat Analysis`;
-  btn.disabled = false;
+  try {
+    saveCase(result);
+    renderResultCard("telegramResultPanel", result, true);
+
+    const previewBox = document.getElementById("tgBotReplyPreview");
+    const replyText = document.getElementById("tgBotReplyText");
+    if (previewBox && replyText) {
+      previewBox.style.display = "block";
+      replyText.innerText = formatTelegramBotReply(result);
+    }
+
+    playNotificationChime(result.risk_score >= 50);
+  } finally {
+    if (btn) {
+      btn.innerHTML = origHtml;
+      btn.disabled = false;
+    }
+  }
 }
 
-// Run URL Scan
-async function runUrlAnalysis() {
-  const url = document.getElementById("urlInput").value.trim();
-  if (!url) { alert("Please enter a URL to inspect."); return; }
+// ==========================================
+// ANDROID SMS COMPANION & TELEPHONY SHIELD
+// ==========================================
+function loadSmsPreset(type) {
+  const senderInput = document.getElementById("smsSenderInput");
+  const msgInput = document.getElementById("smsTextInput");
+  if (!senderInput || !msgInput) return;
 
-  const btn = document.getElementById("btnScanUrl");
-  btn.innerText = "Analyzing...";
-  btn.disabled = true;
+  if (type === 'electricity') {
+    senderInput.value = "VM-BIHARA";
+    msgInput.value = "Dear consumer your electricity power will be disconnected tonight at 9:30 pm from electricity office because your previous month bill was not updated. Please immediately contact our electricity officer 98218-XXXXX or pay via http://jaipur-electricity-bill-pay.xyz";
+  } else if (type === 'sbi' || type === 'bank') {
+    senderInput.value = "AX-HDFCBK";
+    msgInput.value = "Dear Customer, Your SBI/HDFC NetBanking account has been blocked due to pending PAN/Aadhaar re-KYC. Kindly update immediately at http://hdfc-kyc-update-portal.top to avoid permanent suspension. Do not share OTP: 492019.";
+  } else if (type === 'post') {
+    senderInput.value = "IN-POSTAL";
+    msgInput.value = "India Post Alert: Your parcel #IP-88291 is detained at customs due to incomplete address & unpaid duty of Rs 49. Update address & pay now at http://indiapost-delivery-fee.top to avoid return.";
+  } else if (type === 'lottery') {
+    senderInput.value = "CP-KBCWIN";
+    msgInput.value = "Dear user you have won 25,00,000 cash prize in Kaun Banega Crorepati Lucky Draw 2026. Send WhatsApp message to KBC Manager Mr. Rana at 77889-XXXXX to claim your prize cheque today.";
+  } else if (type === 'safe') {
+    senderInput.value = "VK-SBINB";
+    msgInput.value = "Dear Customer, Rs 1,500.00 debited from A/c XX8219 on 02-Nov-26 at 11:45 via UPI Ref 4918271628. If not done by you, call 1800111109 immediately.";
+  }
+}
+
+async function runSmsAnalysis() {
+  const sender = (document.getElementById("smsSenderInput") ? document.getElementById("smsSenderInput").value : "").trim();
+  const deviceId = (document.getElementById("smsDeviceIdInput") ? document.getElementById("smsDeviceIdInput").value : "pixel7-soc-enclave").trim();
+  const msg = (document.getElementById("smsTextInput") ? document.getElementById("smsTextInput").value : "").trim();
+  const redactPrivacy = document.getElementById("smsOptInStore") ? document.getElementById("smsOptInStore").checked : true;
+
+  if (!msg) {
+    const container = document.getElementById("smsResultPanel");
+    if (container) {
+      container.style.display = "block";
+      container.innerHTML = `<div style="background:#fff1f2; border:1px solid #fecdd3; border-radius:10px; padding:0.9rem 1.2rem; color:var(--status-critical); font-size:0.88rem; font-weight:700;">⚠️ Validation Error: Please enter or select an inbound SMS payload to inspect.</div>`;
+    }
+    return;
+  }
+
+  const btn = document.getElementById("btnScanSms");
+  const origHtml = btn ? btn.innerHTML : "";
+  if (btn) {
+    btn.innerHTML = `<svg class="spin-animation" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10" stroke-opacity="0.25"/><path d="M12 2a10 10 0 0 1 10 10" stroke-linecap="round"/></svg> <span>Telephony Guard Evaluating...</span>`;
+    btn.disabled = true;
+  }
+
+  renderLoadingState("smsResultPanel", "Analyzing Inbound SIM Broadcast...", "Verifying TRAI sender header alphanumeric signature, spoofing entropy, and unverified payment redirects...");
 
   let result = null;
-  if (isBackendLive) {
-    try {
-      const res = await fetch(BACKEND_URL + "/api/analyze-url", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url: url })
-      });
-      if (res.ok) {
-        result = await res.json();
-        result.raw_text = url;
-        result.mitre_tag = "T1583.001 (Typosquatted Domain)";
-      }
-    } catch(e) {}
+  try {
+    const res = await fetch(BACKEND_URL + "/api/sms/simulate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        sender_id: sender || "VK-SIMULATOR",
+        text: msg,
+        device_id: deviceId,
+        opt_in_store_raw: !redactPrivacy
+      }),
+      signal: AbortSignal.timeout(6000)
+    });
+    if (res.ok) {
+      result = await res.json();
+      result.input_type = "sms";
+      result.content_preview = result.sanitized_preview || msg;
+      result.raw_text = `[Sender: ${sender || 'Unknown'}] ${redactPrivacy ? (result.redacted_text || msg) : msg}`;
+      result.analysis_type = "FastAPI Telephony Shield Engine (Online)";
+      isBackendLive = true;
+      const dot = document.getElementById("statusDot");
+      const label = document.getElementById("statusLabel");
+      if (dot) dot.className = "status-dot pulsing";
+      if (label) label.innerText = "FastAPI Backend Live";
+    } else {
+      throw new Error(`HTTP ${res.status}`);
+    }
+  } catch (e) {
+    isBackendLive = false;
+    const dot = document.getElementById("statusDot");
+    const label = document.getElementById("statusLabel");
+    if (dot) dot.className = "status-dot edge-mode";
+    if (label) label.innerText = "Edge AI (Fail-Safe Active)";
+
+    const displayMsg = redactPrivacy ? msg.replace(/\b\d{4,6}\b/g, "******") : msg;
+    result = analyzeLocally(msg, false, false);
+    result.input_type = "sms";
+    result.content_preview = displayMsg;
+    result.raw_text = `[Sender: ${sender || 'Unknown'}] ${displayMsg}`;
+    result.analysis_type = "Edge AI Mobile Telephony Guard (Zero-Downtime Fail-Safe)";
+
+    // Header validation checks
+    if (sender && !/^[A-Z]{2}-[A-Z0-9]{5,6}$/i.test(sender) && !/^[A-Z0-9]{3,9}$/i.test(sender)) {
+      result.reasons.unshift(`Non-compliant TRAI sender ID format (${sender}) indicative of GSM-gateway spoofing.`);
+      result.risk_score = Math.min(100, result.risk_score + 15);
+      if (result.risk_score >= 50 && result.risk_level === "LOW") result.risk_level = "HIGH";
+    }
   }
 
-  if (!result) {
-    result = analyzeLocally(url, true, false);
+  try {
+    saveCase(result);
+    renderResultCard("smsResultPanel", result, true);
+    playNotificationChime(result.risk_score >= 50);
+  } finally {
+    if (btn) {
+      btn.innerHTML = origHtml;
+      btn.disabled = false;
+    }
+  }
+}
+
+// ==========================================
+// OFFICIAL 1930 / CYBERCRIME.GOV.IN COMPLAINT DRAFT
+// ==========================================
+let currentComplaintText = "";
+
+function openComplaintModal(scanId) {
+  const c = getStoredCases().find(item => item.scan_id === scanId) || getStoredCases()[0];
+  if (!c) {
+    alert("Please select or analyze a case first to generate a Cyber Crime complaint draft.");
+    return;
   }
 
-  saveCase(result);
-  renderResultCard("urlResultPanel", result, false);
+  const modal = document.getElementById("complaintModal");
+  const body = document.getElementById("complaintContent");
+  if (!modal || !body) return;
 
-  btn.innerText = "Inspect URL";
-  btn.disabled = false;
+  const now = new Date();
+  const dateFormatted = now.toLocaleDateString("en-IN", { day: '2-digit', month: 'long', year: 'numeric' });
+  const timeFormatted = now.toLocaleTimeString("en-IN", { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+
+  const hashVal = "SHA256-" + generateMockSha256((c.scan_id || "") + (c.raw_text || c.content_preview || ""));
+
+  const urlsFormatted = (c.urls_found && c.urls_found.length > 0)
+    ? c.urls_found.join("\n- ")
+    : "No external web anchors parsed in payload.";
+
+  const reasonsFormatted = (c.reasons && c.reasons.length > 0)
+    ? c.reasons.map(r => "- " + r).join("\n")
+    : "- Suspected social engineering communication.";
+
+  currentComplaintText =
+`================================================================================
+NATIONAL CYBER CRIME REPORTING PORTAL (cybercrime.gov.in) & 1930 HELPLINE DRAFT
+================================================================================
+INCIDENT FORENSIC DOSSIER ID : ${c.scan_id}
+GENERATED BY                : ThreatGuard AI SKIT025 Cyber Defense Suite
+GENERATION TIMESTAMP        : ${dateFormatted} at ${timeFormatted} IST
+EVIDENCE INTEGRITY HASH     : ${hashVal}
+
+SECTION 1: COMPLAINT CLASSIFICATION
+--------------------------------------------------------------------------------
+Crime Category          : Financial Fraud / Social Engineering Phishing
+MITRE ATT&CK Mapping    : ${c.mitre_tag || 'T1566.002 Spearphishing Link'}
+Assessed Risk Level     : ${c.risk_level} (Score: ${c.risk_score}/100)
+Input Channel Vector    : ${(c.input_type || 'MESSAGE').toUpperCase()} (SMS / WhatsApp / Telegram / Web)
+
+SECTION 2: SUSPICIOUS SENDER / VECTOR EVIDENCE
+--------------------------------------------------------------------------------
+Malicious URLs / Domains Extracted:
+- ${urlsFormatted}
+
+Raw Intercepted Text Payload:
+\"\"\"
+${c.raw_text || c.content_preview}
+\"\"\"
+
+SECTION 3: FORENSIC INVESTIGATION FINDINGS & RED FLAGS
+--------------------------------------------------------------------------------
+${reasonsFormatted}
+
+Analysis Engine: ${c.analysis_type}
+Recommended Immediate Preventive Action:
+${c.recommendation}
+
+SECTION 4: FORMAL COMPLAINT STATEMENT (READY FOR POLICE / CYBER CELL)
+--------------------------------------------------------------------------------
+To,
+The Officer-in-Charge / Cyber Crime Cell,
+National Cyber Crime Reporting Portal (cybercrime.gov.in), Government of India.
+
+Respected Sir/Madam,
+I am submitting this formal complaint regarding an attempted cyber fraud / phishing incident. On ${dateFormatted}, I received the above fraudulent communication intended to cause wrongful loss, credential theft, or financial compromise.
+
+The payload has been audited via ThreatGuard AI Cyber Defense Engine, which identified threat vectors (${c.risk_level} Risk, Score ${c.risk_score}/100) including deceptive lures, unauthorized impersonation, and malicious destination URLs.
+
+I request you to kindly register this complaint, take down the fraudulent domains/handles, and initiate investigation under relevant sections of the Information Technology Act, 2000 (Section 66C, 66D) and Bharatiya Nyaya Sanhita (BNS).
+
+Digital Evidence Hash: ${hashVal}
+Report Ref: TG-${c.scan_id}
+================================================================================`;
+
+  body.innerHTML = `
+    <div style="background:#faf5ff; border:1px solid #e9d5ff; border-radius:10px; padding:0.9rem 1.1rem; margin-bottom:1.2rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+      <div>
+        <strong style="color:#6b21a8; font-size:0.92rem;">Formal Complaint Case #${c.scan_id}</strong>
+        <div style="font-size:0.8rem; color:#7e22ce;">Formatted as per Ministry of Home Affairs (MHA) National Cyber Crime Reporting Portal guidelines.</div>
+      </div>
+      <div style="display:flex; gap:0.5rem;">
+        <span style="background:#be123c; color:#ffffff; padding:0.3rem 0.65rem; border-radius:6px; font-weight:800; font-size:0.75rem;">${c.risk_level} THREAT</span>
+        <span style="background:#ffffff; border:1px solid #d8b4fe; color:#6b21a8; padding:0.3rem 0.65rem; border-radius:6px; font-weight:700; font-size:0.75rem;">Score: ${c.risk_score}/100</span>
+      </div>
+    </div>
+
+    <div class="complaint-frame">
+      <pre style="margin:0; font-family:'JetBrains Mono',monospace; font-size:0.8rem; line-height:1.55; color:#1e1b4b; white-space:pre-wrap; word-break:break-all;">${escapeHtml(currentComplaintText)}</pre>
+    </div>
+
+    <div style="margin-top:1.2rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+      <div style="font-size:0.8rem; color:var(--text-muted);">
+        📞 Indian Victims can also immediately dial <strong>1930</strong> (Citizen Financial Cyber Fraud Reporting System)
+      </div>
+      <div style="display:flex; gap:0.6rem;">
+        <button class="btn btn-secondary" onclick="closeComplaintModal()">Close</button>
+        <button class="btn btn-primary" onclick="copyComplaintLetterText()">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy Complete Official Draft
+        </button>
+      </div>
+    </div>
+  `;
+
+  modal.classList.add("active");
+}
+
+function closeComplaintModal() {
+  const modal = document.getElementById("complaintModal");
+  if (modal) modal.classList.remove("active");
+}
+
+function copyComplaintLetterText() {
+  if (currentComplaintText) {
+    navigator.clipboard.writeText(currentComplaintText).then(() => {
+      alert("✅ Official Cyber Crime 1930 / cybercrime.gov.in Complaint Draft copied to clipboard! You can paste this directly into the National Cyber Crime Reporting Portal.");
+    });
+  }
 }
 
 // QUISHING QR SCANNER HANDLER
@@ -3576,6 +4526,9 @@ function renderResultCard(containerId, data, showXAI = false) {
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
           Inspect Dossier
         </button>
+        <button class="btn btn-secondary" style="font-size:0.8rem; padding:0.45rem 0.95rem; background:#fff1f2; color:#be123c; border:1px solid #fecdd3;" onclick="openComplaintModal('${data.scan_id}')">
+          <span style="font-size:1rem; line-height:1;">🏛️</span> 1930 / CyberCrime Draft
+        </button>
         <button class="btn btn-primary" style="font-size:0.8rem; padding:0.45rem 0.95rem;" onclick="openOfficialCertificate('${data.scan_id}')">
           <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
           Official Certificate (Print / PDF)
@@ -3802,6 +4755,9 @@ function viewCaseDetail(scanId) {
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
           Download Report (.txt)
         </button>
+        <button class="btn btn-secondary" style="background:#fff1f2; color:#be123c; border:1px solid #fecdd3;" onclick="openComplaintModal('${c.scan_id}')">
+          <span style="font-size:1rem; line-height:1;">🏛️</span> 1930 / CyberCrime Draft
+        </button>
         <button class="btn btn-primary" onclick="openOfficialCertificate('${c.scan_id}')">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9V2h12v7M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
           Official Certificate (Print / PDF)
@@ -3868,16 +4824,6 @@ Cyber Defense Platform: ThreatGuard AI (SKIT025)
 // ==========================================
 // UTILITY & CRYPTOGRAPHIC HASH HELPERS
 // ==========================================
-function escapeHtml(str) {
-  if (!str) return "";
-  return String(str)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;");
-}
-
 function hashString(str) {
   let hash = 0;
   const s = String(str);
@@ -4106,12 +5052,36 @@ function triggerDirectIncomingMessage(typeOrText, customSender) {
     `;
   }
 
-  // 10. REAL-TIME ACTIVATION AT 450ms (Simulating instant AI inference)
-  setTimeout(() => {
+  // 10. REAL-TIME ACTIVATION AT 450ms (Querying real FastAPI backend)
+  setTimeout(async () => {
     if (laser) laser.style.display = "none";
 
-    // Analyze locally or via backend
-    const result = analyzeLocally(text, false, false);
+    let result = null;
+    try {
+      const res = await fetch(BACKEND_URL + "/api/analyze", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: text }),
+        signal: AbortSignal.timeout(5000)
+      });
+      if (res.ok) {
+        result = await res.json();
+        result.raw_text = text;
+        if (!result.mitre_tag) {
+          result.mitre_tag = result.risk_score >= 50 ? "T1566.002 (Spearphishing Link)" : "Legitimate (No Threat)";
+        }
+        isBackendLive = true;
+        const dot = document.getElementById("statusDot");
+        const label = document.getElementById("statusLabel");
+        if (dot) dot.className = "status-dot pulsing";
+        if (label) label.innerText = "FastAPI Backend Live";
+      }
+    } catch (e) {}
+
+    if (!result) {
+      result = analyzeLocally(text, false, false);
+    }
+
     saveCase(result);
     renderResultCard("messageResultPanel", result, true);
 

@@ -10,14 +10,22 @@ export const MessageScannerPage: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
 
   const handleScan = async () => {
-    if (!text.trim()) return;
+    const trimmed = text.trim();
+    if (!trimmed) {
+      setError('Please paste or type message content to analyze (SMS, email body, or chat text).');
+      return;
+    }
+    if (trimmed.length > 10000) {
+      setError('Message exceeds maximum allowed length of 10,000 characters.');
+      return;
+    }
     setLoading(true);
     setError(null);
     try {
-      const data = await analyzeMessage(text);
+      const data = await analyzeMessage(trimmed);
       setResult(data);
     } catch (err: any) {
-      setError(err.message || 'API engine is offline or unreachable.');
+      setError(err.message || 'FastAPI threat engine is offline or unreachable at http://127.0.0.1:8000.');
     } finally {
       setLoading(false);
     }
@@ -32,6 +40,7 @@ export const MessageScannerPage: React.FC = () => {
       legit: "Hi Rahul, attached is the updated sprint retrospective document for next week's engineering sync. Please review when free!"
     };
     setText(samples[presetKey]);
+    setError(null);
   };
 
   return (
@@ -42,12 +51,12 @@ export const MessageScannerPage: React.FC = () => {
           <h2 className="text-lg font-bold text-white">AI Phishing & Scam Text Inspector</h2>
         </div>
         <p className="text-sm text-slate-400 mb-4">
-          Paste suspicious email body, SMS text, WhatsApp message, or social media post. Our multi-tiered ML pipeline will extract embedded links, inspect scam heuristics, and evaluate threat levels.
+          Paste suspicious email body, SMS text, WhatsApp message, or social media post. Our multi-tiered ML pipeline will extract embedded links, inspect scam heuristics, and evaluate threat levels via FastAPI at <code>http://127.0.0.1:8000</code>.
         </p>
 
         <textarea
           value={text}
-          onChange={(e) => setText(e.target.value)}
+          onChange={(e) => { setText(e.target.value); if (error) setError(null); }}
           placeholder="Paste suspicious text here..."
           className="w-full h-44 bg-navy-900 border border-navy-500 rounded-xl p-4 text-slate-100 placeholder-slate-500 text-sm focus:border-cyan-400 focus:outline-none transition-all resize-y font-sans"
         />
@@ -92,11 +101,11 @@ export const MessageScannerPage: React.FC = () => {
           <div className="flex justify-end">
             <button
               onClick={handleScan}
-              disabled={loading || !text.trim()}
+              disabled={loading}
               className="flex items-center gap-2 px-6 py-2.5 bg-gradient-to-r from-cyan-400 to-brand-blue hover:opacity-90 disabled:opacity-50 text-navy-900 font-bold rounded-xl text-sm transition-all shadow-lg shadow-cyan-400/20"
             >
               {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <ShieldAlert className="w-4 h-4" />}
-              <span>{loading ? 'Analyzing with AI Model...' : 'Run AI Threat Analysis'}</span>
+              <span>{loading ? 'Analyzing via FastAPI Engine...' : 'Run AI Threat Analysis'}</span>
             </button>
           </div>
         </div>
@@ -105,7 +114,14 @@ export const MessageScannerPage: React.FC = () => {
       {error && (
         <div className="bg-red-500/10 border border-red-500/30 text-red-400 rounded-xl p-4 flex items-center gap-3 text-sm">
           <AlertCircle className="w-5 h-5 shrink-0" />
-          <span>{error}</span>
+          <div className="flex-1">
+            <p className="font-semibold">{error}</p>
+            {error.includes('127.0.0.1:8000') && (
+              <p className="text-xs text-slate-400 mt-1 font-mono">
+                Start backend via START_THREATGUARD.bat or `python -m uvicorn backend.main:app --port 8000`
+              </p>
+            )}
+          </div>
         </div>
       )}
 
@@ -118,12 +134,16 @@ export const MessageScannerPage: React.FC = () => {
                 <RiskBadge level={result.risk_level} />
               </div>
               <p className="text-xs text-slate-400">Analysis Engine: <strong>{result.analysis_type}</strong></p>
+              {result.model_confidence !== undefined && result.model_confidence !== null && (
+                <p className="text-xs text-cyan-400 mt-0.5">Model Confidence: <strong>{Math.round(result.model_confidence * 100)}%</strong></p>
+              )}
             </div>
             <div className="text-right">
               <div className="text-3xl font-extrabold text-white">{result.risk_score}</div>
               <div className="text-xs text-slate-400">Risk Score / 100</div>
             </div>
           </div>
+
 
           <div>
             <h3 className="text-sm font-bold text-cyan-400 mb-2">Safety Recommendation</h3>

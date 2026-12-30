@@ -52,6 +52,9 @@ if os.path.exists(frontend_dir):
         app.mount("/assets", StaticFiles(directory=os.path.join(frontend_dir, "assets")), name="assets")
 
 @app.get("/")
+@app.get("/dashboard")
+@app.get("/index.html")
+@app.get("/ThreatGuard_Dashboard.html")
 def read_root():
     root_dashboard = os.path.abspath(os.path.join(os.path.dirname(__file__), "../ThreatGuard_Dashboard.html"))
     if os.path.exists(root_dashboard):

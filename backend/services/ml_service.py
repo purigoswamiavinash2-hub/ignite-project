@@ -11,7 +11,7 @@ class MLModelService:
     def __init__(self):
         self.pipeline: Optional[Pipeline] = None
         self.is_trained: bool = False
-        self._load_or_create_fallback_model()
+        # Lazy initialization: model loads on first prediction to allow instant server boot (< 1s)
 
     def _load_or_create_fallback_model(self):
         if os.path.exists(settings.MODEL_PATH):
@@ -71,6 +71,9 @@ class MLModelService:
             print(f"Could not save model to disk: {e}")
 
     def predict(self, text: str) -> Tuple[float, float, str]:
+        if not self.is_trained:
+            self._load_or_create_fallback_model()
+
         if not self.pipeline or not self.is_trained:
             return 0.0, 0.0, "Rule-Based Fallback (Model Unavailable)"
 

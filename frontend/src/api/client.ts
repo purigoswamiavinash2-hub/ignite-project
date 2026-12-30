@@ -59,29 +59,43 @@ export async function checkHealth(): Promise<boolean> {
 }
 
 export async function analyzeMessage(text: string): Promise<AnalysisResult> {
-  const res = await fetch(`${API_BASE_URL}/api/analyze`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ text }),
-  });
-  if (!res.ok) {
-    const err = await res.json().catch(() => ({ detail: 'Analysis failed' }));
-    throw new Error(err.detail || 'Failed to analyze message content');
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/analyze`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ text }),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({ detail: `HTTP ${res.status}: Analysis failed` }));
+      throw new Error(err.detail || `Analysis failed with status ${res.status}`);
+    }
+    return res.json();
+  } catch (err: any) {
+    if (err.message && (err.message.includes('HTTP') || err.message.includes('Analysis failed'))) {
+      throw err;
+    }
+    throw new Error(`Cannot connect to ThreatGuard backend at ${API_BASE_URL}. Please ensure FastAPI is running at http://127.0.0.1:8000.`);
   }
-  return res.json();
 }
 
 export async function analyzeUrl(url: string): Promise<AnalysisResult> {
-  const res = await fetch(`${API_BASE_URL}/api/analyze-url`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ url }),
-  });
-  if (!res.ok) {
-    const err = await res.json().catch(() => ({ detail: 'URL Analysis failed' }));
-    throw new Error(err.detail || 'Failed to analyze URL');
+  try {
+    const res = await fetch(`${API_BASE_URL}/api/analyze-url`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url }),
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({ detail: `HTTP ${res.status}: URL analysis failed` }));
+      throw new Error(err.detail || `URL analysis failed with status ${res.status}`);
+    }
+    return res.json();
+  } catch (err: any) {
+    if (err.message && (err.message.includes('HTTP') || err.message.includes('URL analysis failed'))) {
+      throw err;
+    }
+    throw new Error(`Cannot connect to ThreatGuard backend at ${API_BASE_URL}. Please ensure FastAPI is running at http://127.0.0.1:8000.`);
   }
-  return res.json();
 }
 
 export async function fetchHistory(
